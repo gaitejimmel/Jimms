@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Buddy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4efff;
+    color: #30204f;
+    padding-bottom: 90px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* HOMEPAGE AND LOGIN */
+
+.auth-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #f4efff;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-screen.active {
+    display: flex;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    padding: 28px 23px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px #d4c2ed;
+    text-align: center;
+}
+
+.auth-logo {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+.auth-box h1 {
+    color: #56318d;
+    margin-bottom: 10px;
+}
+
+.auth-box p {
+    color: #9370c9;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddcef1;
+    border-radius: 10px;
+    margin-bottom: 13px;
+    font-size: 14px;
+    outline: none;
+    background: #faf8ff;
+}
+
+.auth-box input:focus {
+    border-color: #8052d5;
+}
+
+.auth-password {
+    position: relative;
+}
+
+.auth-password input {
+    padding-right: 65px;
+}
+
+.auth-password button {
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    background: none;
+    border: none;
+    color: #8052d5;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 11px;
+    background: #8052d5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.auth-button:active {
+    opacity: 0.8;
+}
+
+.auth-link {
+    color: #8052d5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-message {
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 18px;
+    font-weight: bold;
+}
+
+.auth-back {
+    display: block;
+    margin-top: 20px;
+    color: #8052d5;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.home-illustration {
+    background: linear-gradient(135deg, #e5d5ff, #c7a6f0);
+    border-radius: 20px;
+    padding: 30px 15px;
+    margin-bottom: 20px;
+}
+
+.home-illustration div {
+    font-size: 85px;
+    margin-bottom: 12px;
+}
+
+.home-illustration h2 {
+    color: #56318d;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.home-illustration p {
+    margin-bottom: 0;
+    color: #60467c;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 43px;
+}
+
+.logo h1 {
+    font-size: 25px;
+    color: #56318d;
+}
+
+.logo p {
+    color: #9370c9;
+    margin-top: 5px;
+}
+
+.profile {
+    background: #e4d5ff;
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 22px;
+}
+
+/* BALANCE */
+
+.balance-card {
+    background: linear-gradient(135deg, #d9c0ff, #9866db);
+    padding: 25px;
+    border-radius: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 15px #d4c2ed;
+}
+
+.balance-card p {
+    font-size: 16px;
+}
+
+.balance-card h1 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: #29134e;
+    overflow-wrap: anywhere;
+}
+
+.wallet {
+    text-align: right;
+    font-size: 55px;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.action {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 4px;
+    min-height: 105px;
+    color: #56318d;
+    box-shadow: 0 4px 10px #e0d3f1;
+    cursor: pointer;
+}
+
+.action:active {
+    transform: scale(0.96);
+}
+
+.action span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.action p {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 19px;
+    border-radius: 19px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px #e6dcf3;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.card-title h2 {
+    font-size: 18px;
+}
+
+.see-all {
+    color: #8052c5;
+    font-size: 13px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* TRANSACTIONS */
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee6f8;
+}
+
+.trans-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.trans-icon {
+    width: 45px;
+    height: 45px;
+    background: #eee3ff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.trans-info {
+    min-width: 0;
+}
+
+.trans-info h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.trans-info p {
+    color: #9586ac;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.amount {
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.positive {
+    color: #279b61;
+}
+
+.negative {
+    color: #dc4d69;
+}
+
+.transaction-buttons {
+    display: flex;
+    gap: 7px;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.edit, .delete {
+    background: none;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 3px;
+}
+
+.edit {
+    color: #8052c5;
+}
+
+.delete {
+    color: #dc4d69;
+}
+
+/* SUMMARY */
+
+.summary-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.donut {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #8052d5 0% 0%,
+        #d7c0f5 0% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.donut-center {
+    width: 87px;
+    height: 87px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.donut-center small {
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.summary-details p {
+    font-size: 14px;
+    margin: 13px 0;
+    line-height: 1.6;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.purple {
+    background: #8052d5;
+}
+
+.light {
+    background: #d7c0f5;
+}
+
+/* GOALS */
+
+.progress-bg {
+    width: 100%;
+    height: 12px;
+    background: #e9ddfa;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #8052d5;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: #8052d5;
+    color: white;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.main-btn:active {
+    opacity: 0.8;
+}
+
+/* GENERAL MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.modal-content h2 {
+    margin-bottom: 18px;
+    color: #56318d;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+/* DESCRIPTION ERROR MESSAGE */
+
+.error-message {
+    display: none;
+    background: #f3e8ff;
+    color: #8b3fc7;
+    border: 1px solid #d8b4fe;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: -5px;
+    margin-bottom: 12px;
+}
+
+.cancel-btn {
+    background: #eee5ff;
+    color: #56318d;
+}
+
+/* DELETE CONFIRMATION */
+
+.delete-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 30;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.delete-box {
+    background: white;
+    width: 100%;
+    max-width: 330px;
+    padding: 27px 22px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px #0003;
+    animation: popup 0.2s ease;
+}
+
+@keyframes popup {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.delete-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.delete-box h2 {
+    color: #56318d;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.delete-box p {
+    color: #827392;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 23px;
+}
+
+.delete-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.yes-btn, .no-btn {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yes-btn {
+    background: #dc4d69;
+    color: white;
+}
+
+.no-btn {
+    background: #eee5ff;
+    color: #56318d;
+}
+
+.yes-btn:active, .no-btn:active {
+    transform: scale(0.96);
+}
+
+/* LOGOUT AND RESET CONFIRMATION */
+
+.confirm-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 20, 55, 0.60);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.confirm-box {
+    background: white;
+    width: 100%;
+    max-width: 330px;
+    padding: 28px 23px;
+    border-radius: 21px;
+    text-align: center;
+    box-shadow: 0 8px 30px #0003;
+    animation: popup 0.2s ease;
+}
+
+.confirm-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.confirm-box h2 {
+    color: #56318d;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.confirm-box p {
+    color: #827392;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 23px;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.confirm-yes {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    background: #8052d5;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.confirm-no {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    background: #eee5ff;
+    color: #56318d;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.confirm-yes:active,
+.confirm-no:active {
+    transform: scale(0.96);
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    box-shadow: 0 -4px 15px #ddd0ef;
+    border-radius: 20px 20px 0 0;
+    z-index: 10;
+}
+
+.nav-item {
+    border: none;
+    background: none;
+    color: #9586ac;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: #7040c4;
+    font-weight: bold;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #a294b4;
+}
+
+.stat-box {
+    background: #f5efff;
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.stat-box h2 {
+    color: #8052d5;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 360px) {
+    .logo h1 {
+        font-size: 21px;
+    }
+
+    .balance-card h1 {
+        font-size: 29px;
+    }
+
+    .action p {
+        font-size: 10px;
+    }
+
+    .summary-content {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+
+<div id="authHome" class="auth-screen active">
+    <div class="auth-box">
+        <div class="auth-logo">👛</div>
+        <h1>Budget Buddy</h1>
+        <p>Plan. Track. Save.</p>
+
+        <div class="home-illustration">
+            <div>💜</div>
+            <h2>Your Money, Your Future!</h2>
+            <p>
+                Manage your allowance, track your expenses,
+                and reach your savings goals.
+            </p>
+        </div>
+
+        <button class="auth-button"
+            onclick="showAuthScreen('authLogin')">
+            Log In
+        </button>
+
+        <p style="margin-top:20px; margin-bottom:0;">
+            Don't have an account?
+            <span class="auth-link"
+                onclick="showAuthScreen('authRegister')">
+                Sign Up
+            </span>
+        </p>
+    </div>
+</div>
+
+<!-- LOGIN PAGE -->
+
+<div id="authLogin" class="auth-screen">
+    <div class="auth-box">
+        <div class="auth-logo">👛</div>
+        <h1>Welcome Back!</h1>
+        <p>Log in to your Budget Buddy account.</p>
+
+        <form onsubmit="budgetLogin(event)">
+            <input type="email"
+                id="accountEmail"
+                placeholder="Email Address"
+                required>
+
+            <div class="auth-password">
+                <input type="password"
+                    id="accountPassword"
+                    placeholder="Password"
+                    required>
+
+                <button type="button"
+                    onclick="toggleAuthPassword('accountPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <button class="auth-button" type="submit">
+                Log In
+            </button>
+
+            <div id="loginMessage" class="auth-message"></div>
+        </form>
+
+        <p style="margin-top:18px; margin-bottom:0;">
+            Don't have an account?
+            <span class="auth-link"
+                onclick="showAuthScreen('authRegister')">
+                Sign Up
+            </span>
+        </p>
+
+        <span class="auth-back"
+            onclick="showAuthScreen('authHome')">
+            ← Back to Homepage
+        </span>
+    </div>
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div id="authRegister" class="auth-screen">
+    <div class="auth-box">
+        <div class="auth-logo">💜</div>
+        <h1>Create Account</h1>
+        <p>Join Budget Buddy and manage your money!</p>
+
+        <form onsubmit="budgetRegister(event)">
+            <input type="text"
+                id="newName"
+                placeholder="Full Name"
+                required>
+
+            <input type="email"
+                id="newEmail"
+                placeholder="Email Address"
+                required>
+
+            <div class="auth-password">
+                <input type="password"
+                    id="newPassword"
+                    placeholder="Create Password"
+                    minlength="6"
+                    required>
+
+                <button type="button"
+                    onclick="toggleAuthPassword('newPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <div class="auth-password">
+                <input type="password"
+                    id="confirmNewPassword"
+                    placeholder="Confirm Password"
+                    required>
+
+                <button type="button"
+                    onclick="toggleAuthPassword('confirmNewPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <button class="auth-button" type="submit">
+                Create Account
+            </button>
+
+            <div id="registerMessage" class="auth-message"></div>
+        </form>
+
+        <p style="margin-top:18px; margin-bottom:0;">
+            Already have an account?
+            <span class="auth-link"
+                onclick="showAuthScreen('authLogin')">
+                Log In
+            </span>
+        </p>
+
+        <span class="auth-back"
+            onclick="showAuthScreen('authHome')">
+            ← Back to Homepage
+        </span>
+    </div>
+</div>
+
+<!-- EXISTING BUDGET BUDDY WEBSITE -->
+
+<div class="container">
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page">
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">👛</div>
+        <div>
+            <h1>Budget Buddy</h1>
+            <p>Plan. Track. Save.</p>
+        </div>
+    </div>
+    <div class="profile">👤</div>
+</header>
+
+<div class="balance-card">
+    <p>Your Balance</p>
+    <h1 id="balance">₱0.00</h1>
+    <p>💜 Your money, your future!</p>
+    <div class="wallet">👛</div>
+</div>
+
+<div class="actions">
+    <button class="action" onclick="openModal('expense')">
+        <span>➕</span>
+        <p>Add<br>Expense</p>
+    </button>
+
+    <button class="action" onclick="openModal('allowance')">
+        <span>👛</span>
+        <p>Add<br>Allowance</p>
+    </button>
+
+    <button class="action" onclick="showPage('stats')">
+        <span>📊</span>
+        <p>View<br>Summary</p>
+    </button>
+
+    <button class="action" onclick="showPage('goals')">
+        <span>🎯</span>
+        <p>Set Goal</p>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        <h2>📄 Recent Transactions</h2>
+        <button class="see-all" onclick="showPage('stats')">
+            See All →
+        </button>
+    </div>
+
+    <div id="transactions">
+        <p class="empty">No transactions yet.</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        <h2>📊 Monthly Summary</h2>
+    </div>
+
+    <div class="summary-content">
+        <div class="donut" id="donut">
+            <div class="donut-center">
+                <span id="spent">₱0.00</span>
+                <small>Spent</small>
+            </div>
+        </div>
+
+        <div class="summary-details">
+            <p>
+                <span class="dot purple"></span>
+                Expenses<br>
+                <strong id="summaryExpense">₱0.00</strong>
+            </p>
+
+            <p>
+                <span class="dot light"></span>
+                Remaining<br>
+                <strong id="remaining">₱0.00</strong>
+            </p>
+        </div>
+    </div>
+</div>
+
+</section>
+
+<!-- STATS PAGE -->
+
+<section id="stats" class="page">
+<header>
+    <h1>📊 My Statistics</h1>
+</header>
+
+<div class="card">
+    <h2>Budget Summary</h2>
+
+    <div class="stat-box">
+        Total Allowance
+        <h2 id="statAllowance">₱0.00</h2>
+    </div>
+
+    <div class="stat-box">
+        Total Expenses
+        <h2 id="statExpense">₱0.00</h2>
+    </div>
+
+    <div class="stat-box">
+        Remaining Balance
+        <h2 id="statBalance">₱0.00</h2>
+    </div>
+</div>
+
+<div class="card">
+    <h2>All Transactions</h2>
+    <div id="allTransactions">
+        <p class="empty">No transactions yet.</p>
+    </div>
+</div>
+</section>
+
+<!-- GOALS PAGE -->
+
+<section id="goals" class="page">
+<header>
+    <h1>🎯 My Savings Goals</h1>
+</header>
+
+<div class="card">
+    <h2>My Savings Goal 💜</h2>
+
+    <p id="goalText" style="margin-top:12px;">
+        Set your savings target!
+    </p>
+
+    <div class="progress-bg">
+        <div class="progress" id="goalProgress"></div>
+    </div>
+
+    <p id="goalPercent">0% completed</p>
+
+    <button class="main-btn" onclick="setGoal()">
+        Set Savings Goal
+    </button>
+</div>
+
+<div class="card">
+    <h2>💡 Saving Tips</h2>
+    <p style="margin-top:15px;">1. Save a part of your allowance.</p>
+    <p style="margin-top:12px;">2. Avoid unnecessary spending.</p>
+    <p style="margin-top:12px;">3. Track your daily expenses.</p>
+    <p style="margin-top:12px;">4. Save for your future needs.</p>
+</div>
+</section>
+
+<!-- SETTINGS PAGE -->
+
+<section id="settings" class="page">
+<header>
+    <h1>⚙️ Settings</h1>
+</header>
+
+<div class="card">
+    <h2>Budget Buddy</h2>
+
+    <p style="margin-top:15px;">💜 Student Budget Tracker</p>
+    <p style="margin-top:12px;">Version 1.0</p>
+
+    <button class="main-btn"
+        style="background:#dc4d69;"
+        onclick="resetData()">
+        Reset All Data
+    </button>
+
+    <button class="main-btn" onclick="budgetLogout()">
+        Log Out
+    </button>
+</div>
+</section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="showPage('home')">
+        <span>🏠</span>Home
+    </button>
+
+    <button class="nav-item" onclick="showPage('stats')">
+        <span>📊</span>Stats
+    </button>
+
+    <button class="nav-item" onclick="showPage('goals')">
+        <span>🏆</span>Goals
+    </button>
+
+    <button class="nav-item" onclick="showPage('settings')">
+        <span>⚙️</span>Settings
+    </button>
+</nav>
+
+<!-- ADD / EDIT TRANSACTION MODAL -->
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Add Allowance</h2>
+
+        <input type="text"
+            id="description"
+            placeholder="Enter description"
+            maxlength="100">
+
+        <p id="descriptionError" class="error-message">
+            ⚠ Please enter a description.
+        </p>
+
+        <input type="number"
+            id="amount"
+            placeholder="Enter amount"
+            min="0.01"
+            max="1000000000"
+            step="0.01">
+
+        <select id="category">
+            <option value="Allowance">Allowance</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="School Supplies">School Supplies</option>
+            <option value="Personal">Personal</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button class="main-btn"
+            id="saveTransactionBtn"
+            onclick="addTransaction()">
+            Save Transaction
+        </button>
+
+        <button class="main-btn cancel-btn"
+            onclick="closeModal()">
+            Cancel
+        </button>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION POPUP -->
+
+<div class="delete-modal" id="deleteModal">
+    <div class="delete-box">
+        <div class="delete-icon">🗑️</div>
+
+        <h2>Delete Transaction?</h2>
+
+        <p>
+            Are you sure you want to delete this transaction?
+        </p>
+
+        <div class="delete-buttons">
+            <button class="yes-btn" onclick="confirmDelete()">
+                YES
+            </button>
+
+            <button class="no-btn" onclick="cancelDelete()">
+                NO
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- LOG OUT AND RESET CONFIRMATION POPUP -->
+
+<div class="confirm-modal" id="confirmModal">
+    <div class="confirm-box">
+
+        <div class="confirm-icon" id="confirmIcon">💜</div>
+
+        <h2 id="confirmTitle">Are You Sure?</h2>
+
+        <p id="confirmMessage">
+            Please confirm your action.
+        </p>
+
+        <div class="confirm-buttons">
+            <button class="confirm-yes" onclick="confirmActionYes()">
+                YES
+            </button>
+
+            <button class="confirm-no" onclick="closeConfirm()">
+                NO
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// STORAGE KEYS
+
+const DATA_KEY = "budgetBuddyData";
+const GOAL_KEY = "budgetBuddyGoal";
+const ACCOUNT_KEY = "budgetBuddyAccounts";
+const SESSION_KEY = "budgetBuddyCurrentUser";
+
+// TRANSACTION VARIABLES
+
+let transactions = [];
+let currentType = "allowance";
+let editingId = null;
+let pendingDeleteId = null;
+let goal = 0;
+let pendingConfirmAction = "";
+
+
+// LOAD SAVED TRANSACTIONS
+
+try {
+    const savedData = localStorage.getItem(DATA_KEY);
+    const parsedData = savedData ? JSON.parse(savedData) : [];
+
+    if (Array.isArray(parsedData)) {
+        transactions = parsedData.filter(item =>
+            item &&
+            typeof item.id === "string" &&
+            typeof item.description === "string" &&
+            Number.isFinite(Number(item.amount)) &&
+            Number(item.amount) > 0 &&
+            ["allowance", "expense"].includes(item.type)
+        );
+    }
+} catch (error) {
+    transactions = [];
+}
+
+
+// LOAD SAVINGS GOAL
+
+try {
+    const savedGoal = Number(localStorage.getItem(GOAL_KEY));
+
+    if (Number.isFinite(savedGoal) && savedGoal > 0) {
+        goal = savedGoal;
+    }
+} catch (error) {
+    goal = 0;
+}
+
+
+// FORMAT MONEY
+
+function money(amount) {
+    return "₱" + Number(amount).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+// SAVE TRANSACTIONS
+
+function saveData() {
+    try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(transactions));
+        return true;
+    } catch (error) {
+        alert("Unable to save data. Please check your browser storage.");
+        return false;
+    }
+}
+
+
+// OPEN ADD OR EDIT MODAL
+
+function openModal(type, id = null) {
+    currentType = type;
+    editingId = id;
+
+    const modal = document.getElementById("modal");
+    const title = document.getElementById("modalTitle");
+    const saveButton = document.getElementById("saveTransactionBtn");
+    const category = document.getElementById("category");
+
+    // HIDE DESCRIPTION ERROR WHEN OPENING MODAL
+    document.getElementById("descriptionError").style.display = "none";
+
+    if (id !== null) {
+        const item = transactions.find(t => t.id === id);
+
+        if (!item) {
+            alert("Transaction not found.");
+            return;
+        }
+
+        currentType = item.type;
+
+        document.getElementById("description").value = item.description;
+        document.getElementById("amount").value = item.amount;
+
+        category.value = item.category || "Other";
+
+        title.textContent = "Edit Transaction";
+        saveButton.textContent = "Update Transaction";
+
+    } else {
+        document.getElementById("description").value = "";
+        document.getElementById("amount").value = "";
+
+        title.textContent =
+            type === "allowance" ? "Add Allowance" : "Add Expense";
+
+        saveButton.textContent = "Save Transaction";
+
+        category.value =
+            type === "allowance" ? "Allowance" : "Food";
+    }
+
+    category.disabled = currentType === "allowance";
+
+    modal.style.display = "flex";
+
+    setTimeout(() => {
+        document.getElementById("description").focus();
+    }, 100);
+}
+
+
+// CLOSE MODAL
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+    document.getElementById("descriptionError").style.display = "none";
+    editingId = null;
+}
+
+
+// ADD OR UPDATE TRANSACTION
+
+function addTransaction() {
+    const description =
+        document.getElementById("description").value.trim();
+
+    const amountInput =
+        document.getElementById("amount").value.trim();
+
+    const amount = Number(amountInput);
+
+    const category =
+        currentType === "allowance"
+        ? "Allowance"
+        : document.getElementById("category").value;
+
+    const descriptionError =
+        document.getElementById("descriptionError");
+
+    if (description === "") {
+        descriptionError.style.display = "block";
+        return;
+    }
+
+    descriptionError.style.display = "none";
+
+    if (
+        amountInput === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0 ||
+        amount > 1000000000
+    ) {
+        alert("Please enter a valid amount.");
+        return;
+    }
+
+    const previousTransactions = transactions.slice();
+
+    if (editingId !== null) {
+        const index = transactions.findIndex(
+            item => item.id === editingId
+        );
+
+        if (index === -1) {
+            alert("Transaction not found.");
+            return;
+        }
+
+        transactions[index] = {
+            ...transactions[index],
+            description: description,
+            amount: amount,
+            category: category
+        };
+
+    } else {
+        transactions.unshift({
+            id: Date.now().toString() +
+                Math.random().toString(36).slice(2),
+
+            description: description,
+            amount: amount,
+            type: currentType,
+            category: category,
+
+            date: new Date().toLocaleDateString("en-PH", {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            })
+        });
+    }
+
+    if (!saveData()) {
+        transactions = previousTransactions;
+        return;
+    }
+
+    closeModal();
+    updateWebsite();
+}
+
+
+// DELETE TRANSACTION
+
+function deleteTransaction(id) {
+    const item = transactions.find(
+        transaction => transaction.id === id
+    );
+
+    if (!item) {
+        alert("Transaction not found.");
+        return;
+    }
+
+    pendingDeleteId = id;
+
+    document.getElementById("deleteModal").style.display = "flex";
+}
+
+
+// CONFIRM DELETE
+
+function confirmDelete() {
+    if (pendingDeleteId === null) {
+        return;
+    }
+
+    const previousTransactions = transactions.slice();
+
+    transactions = transactions.filter(
+        item => item.id !== pendingDeleteId
+    );
+
+    if (transactions.length === previousTransactions.length) {
+        cancelDelete();
+        return;
+    }
+
+    if (!saveData()) {
+        transactions = previousTransactions;
+        cancelDelete();
+        return;
+    }
+
+    document.getElementById("deleteModal").style.display = "none";
+
+    pendingDeleteId = null;
+
+    updateWebsite();
+}
+
+
+// CANCEL DELETE
+
+function cancelDelete() {
+    pendingDeleteId = null;
+
+    document.getElementById("deleteModal").style.display = "none";
+}
+
+
+// UPDATE WEBSITE
+
+function updateWebsite() {
+    let allowance = 0;
+    let expenses = 0;
+
+    transactions.forEach(item => {
+        if (item.type === "allowance") {
+            allowance += Number(item.amount);
+        } else if (item.type === "expense") {
+            expenses += Number(item.amount);
+        }
+    });
+
+    const balance = allowance - expenses;
+
+    document.getElementById("balance").textContent = money(balance);
+    document.getElementById("spent").textContent = money(expenses);
+
+    document.getElementById("summaryExpense").textContent =
+        money(expenses);
+
+    document.getElementById("remaining").textContent =
+        money(balance);
+
+    document.getElementById("statAllowance").textContent =
+        money(allowance);
+
+    document.getElementById("statExpense").textContent =
+        money(expenses);
+
+    document.getElementById("statBalance").textContent =
+        money(balance);
+
+    const percentage = allowance > 0
+        ? Math.min((expenses / allowance) * 100, 100)
+        : 0;
+
+    document.getElementById("donut").style.background =
+        `conic-gradient(
+            #8052d5 0% ${percentage}%,
+            #d7c0f5 ${percentage}% 100%
+        )`;
+
+    const recentHTML = transactions
+        .slice(0, 3)
+        .map(item => transactionHTML(item))
+        .join("");
+
+    document.getElementById("transactions").innerHTML =
+        recentHTML ||
+        '<p class="empty">No transactions yet.</p>';
+
+    const allHTML = transactions
+        .map(item => transactionHTML(item))
+        .join("");
+
+    document.getElementById("allTransactions").innerHTML =
+        allHTML ||
+        '<p class="empty">No transactions yet.</p>';
+
+    updateGoal(balance);
+}
+
+
+// TRANSACTION DESIGN
+
+function transactionHTML(item) {
+    const isAllowance = item.type === "allowance";
+
+    let icon = "🛍️";
+
+    if (isAllowance) {
+        icon = "🎁";
+    } else if (item.category === "Food") {
+        icon = "🍴";
+    } else if (item.category === "Transport") {
+        icon = "🚌";
+    } else if (item.category === "School Supplies") {
+        icon = "📚";
+    } else if (item.category === "Personal") {
+        icon = "💜";
+    }
+
+    const sign = isAllowance ? "+" : "-";
+    const safeId = escapeHTML(item.id);
+
+    return `
+    <div class="transaction">
+        <div class="trans-left">
+            <div class="trans-icon">${icon}</div>
+
+            <div class="trans-info">
+                <h3>${escapeHTML(item.description)}</h3>
+
+                <p>
+                    ${escapeHTML(item.date || "")} •
+                    ${isAllowance ? "Allowance" : escapeHTML(item.category || "Expense")}
+                </p>
+            </div>
+        </div>
+
+        <div>
+            <div class="amount ${isAllowance ? "positive" : "negative"}">
+                ${sign} ${money(item.amount)}
+            </div>
+
+            <div class="transaction-buttons">
+                <button class="edit"
+                    onclick="openModal('${isAllowance ? "allowance" : "expense"}', '${safeId}')">
+                    Edit
+                </button>
+
+                <button class="delete"
+                    onclick="deleteTransaction('${safeId}')">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>`;
+}
+
+
+// PREVENT HTML INJECTION
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+
+// NAVIGATION
+
+function showPage(page) {
+    const pages = ["home", "stats", "goals", "settings"];
+
+    if (!pages.includes(page)) return;
+
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach((button, index) => {
+        button.classList.toggle("active", pages[index] === page);
+    });
+
+    window.scrollTo(0, 0);
+}
+
+
+// SET SAVINGS GOAL
+
+function setGoal() {
+    const input = prompt("Enter your savings goal in pesos:");
+
+    if (input === null || input.trim() === "") {
+        return;
+    }
+
+    const value = Number(input);
+
+    if (
+        !Number.isFinite(value) ||
+        value <= 0 ||
+        value > 1000000000
+    ) {
+        alert("Please enter a valid savings goal.");
+        return;
+    }
+
+    const oldGoal = goal;
+    goal = value;
+
+    try {
+        localStorage.setItem(GOAL_KEY, String(goal));
+    } catch (error) {
+        goal = oldGoal;
+        alert("Unable to save your goal.");
+        return;
+    }
+
+    updateWebsite();
+    alert("Savings goal saved successfully!");
+}
+
+
+// UPDATE SAVINGS GOAL
+
+function updateGoal(balance) {
+    const progress = goal > 0
+        ? Math.max(
+            0,
+            Math.min((Math.max(0, balance) / goal) * 100, 100)
+        )
+        : 0;
+
+    document.getElementById("goalText").textContent =
+        goal > 0
+        ? "Target: " + money(goal)
+        : "Set your savings target!";
+
+    document.getElementById("goalProgress").style.width =
+        progress + "%";
+
+    document.getElementById("goalPercent").textContent =
+        progress.toFixed(0) + "% completed";
+}
+
+
+// SHOW YES / NO CONFIRMATION POPUP
+
+function showConfirm(action) {
+    pendingConfirmAction = action;
+
+    const title = document.getElementById("confirmTitle");
+    const message = document.getElementById("confirmMessage");
+    const icon = document.getElementById("confirmIcon");
+
+    if (action === "reset") {
+        icon.textContent = "🗑️";
+        title.textContent = "Reset All Data?";
+        message.textContent =
+            "Are you sure you want to delete all transactions and savings goals?";
+    } else if (action === "logout") {
+        icon.textContent = "💜";
+        title.textContent = "Log Out?";
+        message.textContent =
+            "Are you sure you want to log out of your account?";
+    } else {
+        return;
+    }
+
+    document.getElementById("confirmModal").style.display = "flex";
+}
+
+
+// CLOSE CONFIRMATION POPUP
+
+function closeConfirm() {
+    pendingConfirmAction = "";
+    document.getElementById("confirmModal").style.display = "none";
+}
+
+
+// CONFIRM YES BUTTON
+
+function confirmActionYes() {
+    const action = pendingConfirmAction;
+
+    if (action === "reset") {
+        performReset();
+    } else if (action === "logout") {
+        performLogout();
+    }
+
+    closeConfirm();
+}
+
+
+// RESET ALL DATA
+
+function resetData() {
+    showConfirm("reset");
+}
+
+
+// PERFORM RESET
+
+function performReset() {
+    try {
+        localStorage.removeItem(DATA_KEY);
+        localStorage.removeItem(GOAL_KEY);
+    } catch (error) {
+        alert("Unable to reset data. Please try again.");
+        return;
+    }
+
+    transactions = [];
+    goal = 0;
+    pendingDeleteId = null;
+
+    closeModal();
+    cancelDelete();
+
+    updateWebsite();
+    showPage("home");
+}
+
+
+// LOGOUT
+
+function budgetLogout() {
+    showConfirm("logout");
+}
+
+
+// PERFORM LOGOUT
+
+function performLogout() {
+    try {
+        localStorage.removeItem(SESSION_KEY);
+    } catch (error) {
+        alert("Unable to log out. Please try again.");
+        return;
+    }
+
+    document.getElementById("accountEmail").value = "";
+    document.getElementById("accountPassword").value = "";
+
+    showAuthScreen("authHome");
+}
+
+
+// CLOSE MODALS WHEN CLICKING OUTSIDE
+
+document.getElementById("modal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+
+document.getElementById("deleteModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        cancelDelete();
+    }
+});
+
+document.getElementById("confirmModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeConfirm();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+        cancelDelete();
+        closeConfirm();
+    }
+});
+
+
+// =================================
+// BUDGET BUDDY LOGIN SYSTEM
+// =================================
+
+
+// SHOW LOGIN, REGISTER OR HOMEPAGE
+
+function showAuthScreen(screenId) {
+    document.querySelectorAll(".auth-screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+    document.getElementById("loginMessage").textContent = "";
+    document.getElementById("registerMessage").textContent = "";
+}
+
+
+// SHOW AND HIDE PASSWORD
+
+function toggleAuthPassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+    } else {
+        input.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+
+// GET REGISTERED ACCOUNTS
+
+function getBudgetAccounts() {
+    try {
+        const accounts = JSON.parse(
+            localStorage.getItem(ACCOUNT_KEY) || "[]"
+        );
+
+        return Array.isArray(accounts) ? accounts : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+
+// CREATE ACCOUNT / SIGN UP
+
+function budgetRegister(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("newName").value.trim();
+
+    const email = document.getElementById("newEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmNewPassword").value;
+
+    const message = document.getElementById("registerMessage");
+
+    if (name.length < 2) {
+        message.style.color = "red";
+        message.textContent = "Please enter your full name.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.style.color = "red";
+        message.textContent = "Password must be at least 6 characters.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    const accounts = getBudgetAccounts();
+
+    const existingAccount = accounts.find(account =>
+        account.email === email
+    );
+
+    if (existingAccount) {
+        message.style.color = "red";
+        message.textContent = "Email is already registered!";
+        return;
+    }
+
+    accounts.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    try {
+        localStorage.setItem(
+            ACCOUNT_KEY,
+            JSON.stringify(accounts)
+        );
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to save account.";
+        return;
+    }
+
+    message.style.color = "green";
+    message.textContent = "Account created successfully!";
+
+    document.getElementById("newName").value = "";
+    document.getElementById("newEmail").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmNewPassword").value = "";
+
+    setTimeout(() => {
+        document.getElementById("accountEmail").value = email;
+        showAuthScreen("authLogin");
+    }, 1000);
+}
+
+
+// LOGIN
+
+function budgetLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("accountEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("accountPassword").value;
+
+    const message = document.getElementById("loginMessage");
+
+    const accounts = getBudgetAccounts();
+
+    const account = accounts.find(user =>
+        user.email === email &&
+        user.password === password
+    );
+
+    if (!account) {
+        message.style.color = "red";
+        message.textContent = "Incorrect email or password!";
+        return;
+    }
+
+    try {
+        localStorage.setItem(SESSION_KEY, account.email);
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to log in. Try again.";
+        return;
+    }
+
+    document.getElementById("accountPassword").value = "";
+
+    document.querySelectorAll(".auth-screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    updateWebsite();
+    showPage("home");
+}
+
+
+// CHECK LOGIN WHEN WEBSITE OPENS
+
+function initializeBudgetBuddyAuth() {
+    const currentEmail = localStorage.getItem(SESSION_KEY);
+
+    if (!currentEmail) {
+        showAuthScreen("authHome");
+        return;
+    }
+
+    const accounts = getBudgetAccounts();
+
+    const account = accounts.find(user =>
+        user.email === currentEmail
+    );
+
+    if (account) {
+        document.querySelectorAll(".auth-screen").forEach(screen => {
+            screen.classList.remove("active");
+        });
+
+        updateWebsite();
+        showPage("home");
+    } else {
+        localStorage.removeItem(SESSION_KEY);
+        showAuthScreen("authHome");
+    }
+}
+
+
+// START WEBSITE
+
+updateWebsite();
+initializeBudgetBuddyAuth();
+
+</script>
+
+</body>
+</html>
